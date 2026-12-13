@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Muhammad Usman — Web Designer & Web Developer. Portfolio of projects, skills and experience." />
+    <title>Muhammad Usman — Web Designer & Web Developer</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar" id="navbar">
+      <div class="container navbar__inner">
+        <a href="#home" class="navbar__brand">PORTFOLIO</a>
+
+        <button class="navbar__toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+
+        <div class="navbar__menu" id="navMenu">
+          <a href="#home" class="nav-link">Home</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#skills" class="nav-link">Skills</a>
+          <a href="#experience" class="nav-link">Experience</a>
+          <a href="#projects" class="nav-link">Projects</a>
+          <a href="#services" class="nav-link">Services</a>
+          <a href="#contact" class="nav-link">Contact</a>
+          <a href="assets/resume/Usman_Resume.pdf" class="btn btn--gold btn--sm navbar__resume" download>Download Resume</a>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <!-- ================= HERO ================= -->
+      <section class="hero" id="home">
+        <img class="hero__bg" src="assets/images/hero-visual.png?v=2" alt="" aria-hidden="true" />
+        <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+        <div class="hero__aurora" aria-hidden="true"><span></span><span></span></div>
+        <div class="hero__overlay" aria-hidden="true"></div>
+
+        <div class="hero__line" aria-hidden="true"><span></span></div>
+
+        <div class="container hero__inner">
+          <div class="hero__content">
+            <p class="hero__eyebrow hero__reveal" style="--d:.1s">Muhammad Usman</p>
+            <h1 class="hero__title hero__reveal" id="heroTitle" style="--d:.25s">I'M A <span>WEB</span><br /><span class="hero__type-wrap"><span id="heroTypeWord">DEVELOPER</span><span class="type-caret" aria-hidden="true"></span></span></h1>
+            <p class="hero__subtitle hero__reveal" style="--d:.45s">I build modern, responsive and database-driven web applications with clean interfaces, reliable functionality and a strong focus on user experience.</p>
+            <p class="hero__keywords hero__reveal" style="--d:.65s">
+              <span class="kw-marker" aria-hidden="true"></span>
+              <span class="kw-mask"><span class="kw-text" id="kwText">Frontend Development</span></span>
+            </p>
+            <div class="hero__actions hero__reveal" style="--d:.8s">
+              <a href="#projects" class="btn btn--gold">View My Work</a>
+              <a href="assets/resume/Usman_Resume.pdf" class="btn btn--light" download>Download Resume</a>
+              <a href="#contact" class="btn btn--ghost">Let's Talk</a>
+            </div>
+          </div>
+
+        </div>
+
+        <a href="#about" class="hero__scroll" aria-label="Scroll to about section">
+          <span></span>
+        </a>
+      </section>
+
+      <!-- ================= ABOUT ================= -->
+      <section class="section" id="about">
+        <div class="container">
+          <div class="section__head reveal">
+            <span class="section__label">About</span>
+            <h2 class="section__title">About Me</h2>
+          </div>
+
+          <div class="about__grid">
+            <div class="about__visual reveal">
+              <div class="about__portrait">
+                <img src="assets/images/about-portrait.jpg" alt="Muhammad Usman — Web Designer and Full-Stack Developer" class="about__portrait-img" loading="lazy" />
+                <div class="about__portrait-overlay" aria-hidden="true"></div>
+                <div class="about__portrait-caption">
+                  <span class="about__portrait-name">Muhammad Usman</span>
+                  <span class="about__portrait-tag">Web Designer &amp; Developer</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="about__body">
+              <p class="about__text reveal" style="--d:.08s">
+                I am a Computer Science student at <strong>Government College University Faisalabad</strong> with a focus on
+                web development, frontend/UI implementation, backend logic development, software debugging and testing,
+                and process digitization.
+              </p>
+              <p class="about__text reveal" style="--d:.18s">
+                I enjoy turning ideas into clean, responsive and user-friendly digital experiences — from interface design
+                to fully functional web applications.
+              </p>
+              <ul class="about__details">
+                <li class="reveal" style="--d:.26s"><span>Focus</span><strong>Web Development &amp; UI Implementation</strong></li>
+                <li class="reveal" style="--d:.34s"><span>Education</span><strong>B.Sc. Computer Science — GCU Faisalabad</strong></li>
+                <li class="reveal" style="--d:.42s"><span>Based in</span><strong>Multan, Pakistan</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TECH STACK MARQUEE ================= -->
+      <section class="tech-marquee" aria-label="Tech stack">
+        <div class="tech-marquee__viewport">
+          <div class="tech-marquee__track">
+            <div class="tech-marquee__group">
+              <span class="tech-pill"><b></b>React.js</span>
+              <span class="tech-pill"><b></b>Node.js</span>
+              <span class="tech-pill"><b></b>MongoDB</span>
+              <span class="tech-pill"><b></b>JavaScript</span>
+              <span class="tech-pill"><b></b>HTML5</span>
+              <span class="tech-pill"><b></b>CSS3</span>
+              <span class="tech-pill"><b></b>Figma</span>
+              <span class="tech-pill"><b></b>Express.js</span>
+              <span class="tech-pill"><b></b>REST APIs</span>
+              <span class="tech-pill"><b></b>Responsive UI</span>
+              <span class="tech-pill"><b></b>Visual Studio</span>
+              <span class="tech-pill"><b></b>Git &amp; GitHub</span>
+            </div>
+            <div class="tech-marquee__group" aria-hidden="true">
+              <span class="tech-pill"><b></b>React.js</span>
+              <span class="tech-pill"><b></b>Node.js</span>
+              <span class="tech-pill"><b></b>MongoDB</span>
+              <span class="tech-pill"><b></b>JavaScript</span>
+              <span class="tech-pill"><b></b>HTML5</span>
+              <span class="tech-pill"><b></b>CSS3</span>
+              <span class="tech-pill"><b></b>Figma</span>
+              <span class="tech-pill"><b></b>Express.js</span>
+              <span class="tech-pill"><b></b>REST APIs</span>
+              <span class="tech-pill"><b></b>Responsive UI</span>
+              <span class="tech-pill"><b></b>Visual Studio</span>
+              <span class="tech-pill"><b></b>Git &amp; GitHub</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SKILLS ================= -->
+      <section class="section section--alt" id="skills">
+        <div class="container">
+          <div class="section__head reveal">
+            <span class="section__label">Skills</span>
+            <h2 class="section__title">What I Do</h2>
+          </div>
+
+          <div class="skills__grid">
+            <div class="skill-card reveal">
+              <h3 class="skill-card__title">Core Expertise</h3>
+              <ul class="skill-list">
+                <li>Web Programming</li>
+                <li>Front-end &amp; UI Implementation</li>
+                <li>Back-end &amp; Logic Development</li>
+                <li>Software Debugging &amp; Testing</li>
+                <li>Process Digitization</li>
+              </ul>
+            </div>
+
+            <div class="skill-card reveal">
+              <h3 class="skill-card__title">Technologies</h3>
+              <div class="skill-tags">
+                <span>React.js</span><span>Node.js</span><span>MongoDB</span>
+                <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Figma</span>
+              </div>
+            </div>
+
+            <div class="skill-card reveal">
+              <h3 class="skill-card__title">Tools &amp; Office</h3>
+              <div class="skill-tags">
+                <span>Visual Studio</span><span>Microsoft Word</span>
+                <span>Microsoft Excel</span><span>Microsoft PowerPoint</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= EXPERIENCE ================= -->
+      <section class="section" id="experience">
+        <div class="container">
+          <div class="section__head reveal">
+            <span class="section__label">Experience</span>
+            <h2 class="section__title">My Journey</h2>
+          </div>
+
+          <div class="timeline">
+            <article class="timeline__item reveal">
+              <div class="timeline__dot"></div>
+              <div class="timeline__card">
+                <span class="timeline__role">Web Developer</span>
+                <h3 class="timeline__org">Multan Development Authority</h3>
+                <p class="timeline__place">Multan, Pakistan</p>
+                <span class="timeline__date">23/09/2026 – 23/11/2026</span>
+              </div>
+            </article>
+
+            <article class="timeline__item reveal">
+              <div class="timeline__dot"></div>
+              <div class="timeline__card">
+                <span class="timeline__role">Trainee</span>
+                <h3 class="timeline__org">Pakistan Software Export Board</h3>
+                <p class="timeline__place">Web Development Bootcamp Session — Multan, Pakistan</p>
+                <span class="timeline__date">02/11/2026 – Current</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PROJECTS ================= -->
+      <section class="section section--alt" id="projects">
+        <div class="container">
+          <div class="section__head reveal">
+            <span class="section__label">Projects</span>
+            <h2 class="section__title">Selected Work</h2>
+          </div>
+
+          <div class="filters reveal" id="projectFilters">
+            <button class="filter-btn is-active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="web-design">Web Design</button>
+            <button class="filter-btn" data-filter="frontend">Frontend</button>
+            <button class="filter-btn" data-filter="backend">Backend</button>
+            <button class="filter-btn" data-filter="full-stack">Full Stack</button>
+          </div>
+
+          <div class="projects__grid" id="projectsGrid">
+            <!-- MUX Services -->
+            <article class="project-card reveal" data-category="full-stack">
+              <div class="project-card__visual">
+                <img src="assets/images/project-mux.jpg" alt="MUX Services — Full-Stack React, Node.js and MongoDB dashboard" loading="lazy" />
+                <span class="project-card__cat-pill">Full Stack</span>
+                <span class="project-card__badge">Featured</span>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">MUX Services</h3>
+                <p class="project-card__desc">Final year project — a full-stack web application built with React.js frontend, Node.js backend and MongoDB database.</p>
+                <div class="project-card__tags">
+                  <span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">MongoDB</span><span class="tag">Visual Studio</span><span class="tag">Figma</span>
+                </div>
+                <div class="project-card__actions">
+                  <a href="https://serene-mochi-c724ab.netlify.app" class="btn btn--gold btn--sm" target="_blank" rel="noreferrer">View Project</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Inventory Management System -->
+            <article class="project-card reveal" data-category="full-stack">
+              <div class="project-card__visual">
+                <img src="assets/images/project-inventory.jpg" alt="Inventory Management System — Multan Development Authority web application" loading="lazy" />
+                <span class="project-card__cat-pill">Full Stack</span>
+                <span class="project-card__badge">Featured</span>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Inventory Management System</h3>
+                <p class="project-card__desc">Web-based inventory management system developed for Multan Development Authority.</p>
+                <div class="project-card__tags">
+                  <span class="tag">Web Application</span>
+                </div>
+                <div class="project-card__actions">
+                  <span class="project-card__private">Private / Internal Project</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Court Management System -->
+            <article class="project-card reveal" data-category="full-stack">
+              <div class="project-card__visual">
+                <img src="assets/images/project-court.jpg" alt="Court Management System — Multan Development Authority judicial docket portal" loading="lazy" />
+                <span class="project-card__cat-pill">Full Stack</span>
+                <span class="project-card__badge">Featured</span>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Court Management System</h3>
+                <p class="project-card__desc">Web-based court management system developed for Multan Development Authority.</p>
+                <div class="project-card__tags">
+                  <span class="tag">Web Application</span>
+                </div>
+                <div class="project-card__actions">
+                  <span class="project-card__private">Private / Internal Project</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- UJ Fragrances -->
+            <article class="project-card reveal" data-category="web-design">
+              <div class="project-card__visual">
+                <img src="assets/images/project-uj.jpg" alt="UJ Fragrances — Luxury animated e-commerce website design" loading="lazy" />
+                <span class="project-card__cat-pill">Web Design</span>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">UJ Fragrances</h3>
+                <p class="project-card__desc">Animated website designed and developed for UJ Fragrances.</p>
+                <div class="project-card__tags">
+                  <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+                </div>
+                <div class="project-card__actions">
+                  <a href="https://aesthetic-strudel-37dc54.netlify.app/" class="btn btn--gold btn--sm" target="_blank" rel="noreferrer">View Project</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Personal Portfolio -->
+            <article class="project-card reveal" data-category="web-design">
+              <div class="project-card__visual">
+                <img src="assets/images/project-portfolio.jpg" alt="Personal Portfolio — Dark modern web developer portfolio website" loading="lazy" />
+                <span class="project-card__cat-pill">Web Design</span>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Personal Portfolio</h3>
+                <p class="project-card__desc">Animated personal portfolio website showcasing projects, skills and experience.</p>
+                <div class="project-card__tags">
+                  <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+                </div>
+                <div class="project-card__actions">
+                  <a href="https://muhammadusman112130-alt.github.io/my-portfolio-Aj/" class="btn btn--gold btn--sm" target="_blank" rel="noreferrer">View Project</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SERVICES ================= -->
+      <section class="section" id="services">
+        <div class="container">
+          <div class="section__head reveal">
+            <span class="section__label">Services</span>
+            <h2 class="section__title">What I Can Do For You</h2>
+          </div>
+
+          <div class="services__grid">
+            <article class="service-card reveal">
+              <span class="service-card__num">01</span>
+              <h3>Web Design</h3>
+              <p>Modern, responsive and user-focused website interface design.</p>
+            </article>
+            <article class="service-card reveal">
+              <span class="service-card__num">02</span>
+              <h3>Frontend Development</h3>
+              <p>Responsive and interactive frontend implementation.</p>
+            </article>
+            <article class="service-card reveal">
+              <span class="service-card__num">03</span>
+              <h3>Backend Development</h3>
+              <p>Server-side logic and database-driven web applications.</p>
+            </article>
+            <article class="service-card reveal">
+              <span class="service-card__num">04</span>
+              <h3>Full-Stack Development</h3>
+              <p>Complete web applications combining frontend, backend and database functionality.</p>
+            </article>
+            <article class="service-card reveal">
+              <span class="service-card__num">05</span>
+              <h3>UI Implementation</h3>
+              <p>Converting interface designs into responsive functional websites.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= EDUCATION ================= -->
+      <section class="section section--alt" id="education">
+        <div class="container">
+          <div class="section__head reveal">
+            <span class="section__label">Education</span>
+            <h2 class="section__title">My Education</h2>
+          </div>
+
+          <div class="edu__grid">
+            <article class="edu-card reveal">
+              <span class="edu-card__degree">Bachelor in Computer Science</span>
+              <h3 class="edu-card__org">Government College University Faisalabad</h3>
+              <p class="edu-card__date">16/10/2023 – Current</p>
+              <span class="edu-card__cgpa">CGPA: 3.46 / 4.00</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ACHIEVEMENTS ================= -->
+      <section class="section" id="achievements">
+        <div class="container">
+          <div class="section__head reveal">
+            <span class="section__label">Achievements</span>
+            <h2 class="section__title">Certifications &amp; Achievements</h2>
+          </div>
+
+          <ul class="achievements__list">
+            <li class="reveal"><span class="achievements__date">25/11/2023</span><span class="achievements__text"><strong>2nd Position</strong> — Model Competition, Kaims International Institute, Multan</span></li>
+            <li class="reveal"><span class="achievements__date">13/09/2024</span><span class="achievements__text">Appreciation Certificate — World Programmer Day</span></li>
+            <li class="reveal"><span class="achievements__date">25/11/2024</span><span class="achievements__text">Appreciation Certificate — World Science Day</span></li>
+            <li class="reveal"><span class="achievements__date">25/08/2025</span><span class="achievements__text">Appreciation Certificate — Hosting Farewell for Seniors</span></li>
+            <li class="reveal"><span class="achievements__date">09/06/2026</span><span class="achievements__text">Appreciation Certificate — One-Day Workshop</span></li>
+            <li class="reveal"><span class="achievements__date">25/07/2026</span><span class="achievements__text">Appreciation Certificate — PM's Special Initiative for Youth Soft Skill Development</span></li>
+            <li class="reveal"><span class="achievements__date">19/09/2026</span><span class="achievements__text">Appreciation Certificate — World Programmer Day</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= RESUME ================= -->
+      <section class="section section--alt resume-cta" id="resume">
+        <div class="container resume-cta__inner reveal">
+          <span class="section__label">Resume</span>
+          <h2 class="resume-cta__title">WANT TO KNOW MORE ABOUT MY EXPERIENCE?</h2>
+          <p class="resume-cta__text">Explore my experience, projects, education and technical skills.</p>
+          <a href="assets/resume/Usman_Resume.pdf" class="btn btn--gold" download>Download Resume</a>
+        </div>
+      </section>
+
+      <!-- ================= CONTACT ================= -->
+      <section class="section" id="contact">
+        <div class="container">
+          <div class="section__head reveal">
+            <span class="section__label">Contact</span>
+            <h2 class="section__title">LET'S BUILD SOMETHING TOGETHER</h2>
+            <p class="section__subtitle">Have a project, idea, or opportunity in mind? I'd love to hear from you.</p>
+          </div>
+
+          <div class="contact__grid">
+            <div class="contact__info reveal">
+              <a class="contact__item" href="mailto:muhammadusman112130@gmail.com">
+                <span class="contact__item-label">Email</span>
+                <span class="contact__item-value">muhammadusman112130@gmail.com</span>
+              </a>
+              <a class="contact__item" href="https://github.com/muhammadusman112130" target="_blank" rel="noreferrer">
+                <span class="contact__item-label">GitHub</span>
+                <span class="contact__item-value">github.com/muhammadusman112130</span>
+              </a>
+            </div>
+
+            <form class="contact__form reveal" id="contactForm">
+              <div class="form-row">
+                <input type="text" id="cf-name" placeholder="Name" required maxlength="200" />
+                <input type="email" id="cf-email" placeholder="Email" required maxlength="254" />
+              </div>
+              <input type="text" id="cf-subject" placeholder="Subject" required maxlength="300" />
+              <textarea id="cf-message" placeholder="Message" rows="5" required></textarea>
+              <button type="submit" class="btn btn--gold">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="footer__brand">
+          <span class="footer__name">Muhammad Usman</span>
+          <span class="footer__role">Web Designer &amp; Web Developer</span>
+        </div>
+
+        <nav class="footer__links" aria-label="Footer">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="footer__contact">
+          <a href="mailto:muhammadusman112130@gmail.com">muhammadusman112130@gmail.com</a>
+          <a href="https://github.com/muhammadusman112130" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
+
+      <div class="container footer__bottom">
+        <p>&copy; 2026 Muhammad Usman. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="js/main.js" defer></script>
+  </body>
+</html>

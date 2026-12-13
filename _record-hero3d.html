@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Hero 3D renderer</title>
+    <style>
+      html, body { margin: 0; background: #050b18; color: #7df4ff; font: 14px monospace; }
+      #c { width: 640px; height: 360px; display: block; }
+      #log { position: fixed; left: 8px; bottom: 8px; white-space: pre; }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="c" width="1280" height="720"></canvas>
+    <div id="log">boot</div>
+
+    <script type="module">
+      import * as THREE from 'three';
+      import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+      import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+      import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+      import { Muxer, ArrayBufferTarget } from 'https://unpkg.com/mp4-muxer@5.2.1/build/mp4-muxer.mjs';
+
+      const W = 1280;
+      const H = 720;
+      const FPS = 30;
+      const DURATION = 8;
+      const FRAMES = FPS * DURATION;
+
+      const log = document.getElementById('log');
+      const setStatus = (text) => {
+        log.textContent = text;
+        window.__status = text;
+        console.log(text);
+      };
+
+      const canvas = document.getElementById('c');
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        preserveDrawingBuffer: true,
+        powerPreference: 'high-performance',
+      });
+      renderer.setPixelRatio(1);
+      renderer.setSize(W, H, false);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.18;
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x050b18);
+      scene.fog = new THREE.FogExp2(0x050b18, 0.05);
+
+      const camera = new THREE.PerspectiveCamera(46, W / H, 0.1, 100);
+      camera.position.set(0, 0.35, 8.2);
+
+      // ---------- seeded randomness ----------
+      let seed = 20261210;
+      const rand = () => {
+        seed |= 0;
+        seed = (seed + 0x6d2b79f5) | 0;
+        let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+
+      // ---------- glow sprite texture ----------
+      const makeGlow = () => {
+        const c = document.createElement('canvas');
+        c.width = c.height = 128;
+        const g = c.getContext('2d');
+        const grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+        grad.addColorStop(0, 'rgba(255,255,255,1)');
+        grad.addColorStop(0.22, 'rgba(190,250,255,0.75)');
+        grad.addColorStop(0.55, 'rgba(0,219,233,0.22)');
+        grad.addColorStop(1, 'rgba(0,219,233,0)');
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 128, 128);
+        return new THREE.CanvasTexture(c);
+      };
+      const glowTex = makeGlow();
+
+      const makeSprite = (color, scale, opacity) => {
+        const m = new THREE.SpriteMaterial({
+          map: glowTex,
+          color,
+          transparent: true,
+          opacity,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+        });
+        const s = new THREE.Sprite(m);
+        s.scale.setScalar(scale);
+        return s;
+      };
+
+      // ---------- lights ----------
+      scene.add(new THREE.AmbientLight(0x2a4570, 1.6));
+      const key = new THREE.PointLight(0x00dbe9, 90, 40, 2);
+      key.position.set(4.5, 3.5, 5.5);
+      scene.add(key);
+      const rim = new THREE.PointLight(0xa78bfa, 60, 40, 2);
+      rim.position.set(-5, -2.5, 4);
+      scene.add(rim);
+
+      // ---------- ambient background glows ----------
+      const bgGlowA = makeSprite(0x00dbe9, 13, 0.16);
+      bgGlowA.position.set(5.2, 2.6, -6);
+      scene.add(bgGlowA);
+      const bgGlowB = makeSprite(0xa78bfa, 15, 0.13);
+      bgGlowB.position.set(-5.4, -3.4, -7);
+      scene.add(bgGlowB);
+
+      // ---------- main 3D core ----------
+      const core = new THREE.Group();
+      core.position.set(0.85, 0.1, 0);
+      scene.add(core);
+
+      const coreGlow = makeSprite(0x00dbe9, 7.2, 0.3);
+      core.add(coreGlow);
+
+      const solid = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(1.82, 2),
+        new THREE.MeshStandardMaterial({
+          color: 0x061a2e,
+          metalness: 0.85,
+          roughness: 0.28,
+          emissive: 0x003845,
+          emissiveIntensity: 0.9,
+          flatShading: true,
+        })
+      );
+      core.add(solid);
+
+      const shell = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(2.02, 1),
+        new THREE.MeshBasicMaterial({
+          color: 0x2fe3f2,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.6,
+        })
+      );
+      core.add(shell);
+
+      const outerShell = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(2.42, 1),
+        new THREE.MeshBasicMaterial({
+          color: 0xa78bfa,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.16,
+        })
+      );
+      core.add(outerShell);
+
+      const ringA = new THREE.Mesh(
+        new THREE.TorusGeometry(2.95, 0.014, 6, 240),
+        new THREE.MeshBasicMaterial({ color: 0x7df4ff, transparent: true, opacity: 0.6 })
+      );
+      ringA.rotation.set(1.28, 0.1, 0.12);
+      core.add(ringA);
+
+      const ringB = new THREE.Mesh(
+        new THREE.TorusGeometry(3.35, 0.012, 6, 240),
+        new THREE.MeshBasicMaterial({ color: 0xa78bfa, transparent: true, opacity: 0.4 })
+      );
+      ringB.rotation.set(1.9, -0.35, -0.2);
+      core.add(ringB);
+
+      // orbiting satellites
+      const SAT_COUNT = 7;
+      const satellites = [];
+      for (let i = 0; i < SAT_COUNT; i += 1) {
+        const g = new THREE.Group();
+        const isViolet = i % 3 === 0;
+        const color = isViolet ? 0xc4b5fd : 0x8ff8ff;
+        const body = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.105, 0),
+          new THREE.MeshBasicMaterial({ color })
+        );
+        g.add(body);
+        const halo = makeSprite(color, 0.75, 0.6);
+        g.add(halo);
+        core.add(g);
+        satellites.push({ group: g, phase: (i / SAT_COUNT) * Math.PI * 2, radius: 2.9 + (i % 2) * 0.24, y: (i % 3 - 1) * 0.28 });
+      }
+
+      // floating wire cubes
+      const cubes = [];
+      for (let i = 0; i < 10; i += 1) {
+        const size = 0.14 + rand() * 0.22;
+        const mesh = new THREE.Mesh(
+          new THREE.BoxGeometry(size, size, size),
+          new THREE.MeshBasicMaterial({
+            color: i % 3 === 0 ? 0xa78bfa : 0x2fd9ea,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.28 + rand() * 0.3,
+          })
+        );
+        const angle = rand() * Math.PI * 2;
+        const radius = 3.6 + rand() * 3.2;
+        mesh.position.set(
+          Math.cos(angle) * radius + 0.85,
+          (rand() - 0.5) * 5,
+          Math.sin(angle) * radius - 1
+        );
+        mesh.rotation.set(rand() * Math.PI, rand() * Math.PI, rand() * Math.PI);
+        scene.add(mesh);
+        cubes.push({ mesh, baseY: mesh.position.y, phase: rand() * Math.PI * 2, speed: 0.4 + rand() * 0.8 });
+      }
+
+      // far decorative wireframe
+      const farShape = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(2.6, 1),
+        new THREE.MeshBasicMaterial({ color: 0x1e7f9a, wireframe: true, transparent: true, opacity: 0.14 })
+      );
+      farShape.position.set(-5.2, 2.4, -7);
+      scene.add(farShape);
+
+      // ---------- particle field ----------
+      const P_COUNT = 760;
+      const pPos = new Float32Array(P_COUNT * 3);
+      const pCol = new Float32Array(P_COUNT * 3);
+      const cyan = new THREE.Color(0x7df4ff);
+      const violet = new THREE.Color(0xa78bfa);
+      const white = new THREE.Color(0xe8faff);
+      for (let i = 0; i < P_COUNT; i += 1) {
+        pPos[i * 3] = (rand() - 0.5) * 20;
+        pPos[i * 3 + 1] = (rand() - 0.5) * 12;
+        pPos[i * 3 + 2] = (rand() - 0.5) * 14 - 2;
+        const pick = rand();
+        const color = pick < 0.55 ? cyan : pick < 0.85 ? violet : white;
+        pCol[i * 3] = color.r;
+        pCol[i * 3 + 1] = color.g;
+        pCol[i * 3 + 2] = color.b;
+      }
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+      pGeo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
+      const pMat = new THREE.PointsMaterial({
+        size: 0.05,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.9,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        sizeAttenuation: true,
+      });
+      const particles = new THREE.Points(pGeo, pMat);
+      scene.add(particles);
+
+      // a few bright stars
+      const brightStars = [];
+      for (let i = 0; i < 14; i += 1) {
+        const s = makeSprite(i % 4 === 0 ? 0xa78bfa : 0x9ff7ff, 0.25 + rand() * 0.55, 0.55);
+        s.position.set((rand() - 0.5) * 18, (rand() - 0.5) * 10, -3 - rand() * 8);
+        scene.add(s);
+        brightStars.push({ sprite: s, phase: rand() * Math.PI * 2 });
+      }
+
+      // ---------- floor grid ----------
+      const grid = new THREE.GridHelper(34, 52, 0x0a4a63, 0x08232f);
+      grid.position.y = -3.6;
+      grid.material.transparent = true;
+      grid.material.opacity = 0.5;
+      scene.add(grid);
+
+      // ---------- postprocessing ----------
+      const composer = new EffectComposer(renderer);
+      composer.addPass(new RenderPass(scene, camera));
+      const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.9, 0.55, 0.12);
+      composer.addPass(bloom);
+
+      // ---------- animation ----------
+      const TAU = Math.PI * 2;
+      const apply = (t) => {
+        const k = (t % DURATION) / DURATION;
+
+        core.rotation.y = k * TAU;
+        shell.rotation.y = -k * TAU * 0.5;
+        shell.rotation.x = Math.sin(k * TAU) * 0.18;
+        outerShell.rotation.y = k * TAU * 0.75;
+        outerShell.rotation.z = Math.cos(k * TAU) * 0.2;
+
+        solid.rotation.y = -k * TAU * 0.35;
+
+        ringA.rotation.z = 0.12 + k * TAU;
+        ringB.rotation.z = -0.2 - k * TAU;
+
+        satellites.forEach((s, i) => {
+          const a = k * TAU + s.phase;
+          s.group.position.set(
+            Math.cos(a) * s.radius,
+            s.y + Math.sin(a * 2) * 0.18,
+            Math.sin(a) * s.radius
+          );
+          s.group.rotation.y = -a * 1.5;
+          s.group.rotation.x = a;
+        });
+
+        cubes.forEach((c) => {
+          c.mesh.position.y = c.baseY + Math.sin(k * TAU + c.phase) * 0.32;
+          c.mesh.rotation.x += 0.0;
+          c.mesh.rotation.y = k * TAU * c.speed + c.phase;
+          c.mesh.rotation.z = k * TAU * 0.4 + c.phase;
+        });
+
+        particles.rotation.y = k * TAU;
+        particles.rotation.x = Math.sin(k * TAU) * 0.05;
+
+        brightStars.forEach((s) => {
+          const tw = 0.45 + 0.35 * Math.sin(k * TAU * 2 + s.phase);
+          s.sprite.material.opacity = tw;
+        });
+
+        coreGlow.material.opacity = 0.28 + 0.05 * Math.sin(k * TAU);
+        bgGlowA.material.opacity = 0.15 + 0.03 * Math.sin(k * TAU + 1.2);
+        bgGlowB.material.opacity = 0.12 + 0.03 * Math.cos(k * TAU);
+
+        camera.position.x = Math.sin(k * TAU) * 0.55;
+        camera.position.y = 0.35 + Math.cos(k * TAU) * 0.26;
+        camera.position.z = 8.2 + Math.sin(k * TAU) * 0.24;
+        camera.lookAt(0.75, 0.02, 0);
+
+        farShape.rotation.y = k * TAU * 0.4;
+        farShape.rotation.x = Math.sin(k * TAU) * 0.15;
+
+        composer.render();
+      };
+
+      // ---------- encode ----------
+      const download = (blob, name) => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 20000);
+      };
+
+      const CODECS = ['avc1.640028', 'avc1.4d0028', 'avc1.42001f'];
+
+      async function encode() {
+        if (typeof VideoEncoder === 'undefined') {
+          setStatus('ERROR: WebCodecs VideoEncoder missing');
+          return;
+        }
+
+        let config = null;
+        for (const codec of CODECS) {
+          const candidate = {
+            codec,
+            width: W,
+            height: H,
+            bitrate: 3_300_000,
+            framerate: FPS,
+            latencyMode: 'quality',
+          };
+          const support = await VideoEncoder.isConfigSupported(candidate);
+          if (support.supported) {
+            config = candidate;
+            break;
+          }
+        }
+        if (!config) {
+          setStatus('ERROR: no supported H.264 config');
+          return;
+        }
+
+        const muxer = new Muxer({
+          target: new ArrayBufferTarget(),
+          video: { codec: 'avc', width: W, height: H },
+          fastStart: 'in-memory',
+        });
+
+        const encoder = new VideoEncoder({
+          output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
+          error: (e) => setStatus('ERROR: ' + e.message),
+        });
+        encoder.configure(config);
+
+        for (let i = 0; i < FRAMES; i += 1) {
+          apply(i / FPS);
+          const frame = new VideoFrame(canvas, {
+            timestamp: Math.round((i * 1e6) / FPS),
+            duration: Math.round(1e6 / FPS),
+          });
+          encoder.encode(frame, { keyFrame: i % 60 === 0 });
+          frame.close();
+
+          if (i % 10 === 0) {
+            setStatus('rendering ' + i + ' / ' + FRAMES + '  (' + config.codec + ')');
+            await new Promise((resolve) => setTimeout(resolve, 0));
+          }
+          if (encoder.encodeQueueSize > 12) {
+            await new Promise((resolve) => {
+              const id = setInterval(() => {
+                if (encoder.encodeQueueSize <= 6) {
+                  clearInterval(id);
+                  resolve();
+                }
+              }, 8);
+            });
+          }
+        }
+
+        await encoder.flush();
+        muxer.finalize();
+
+        const blob = new Blob([muxer.target.buffer], { type: 'video/mp4' });
+        window.__result = { size: blob.size, frames: FRAMES, codec: config.codec };
+        setStatus('DONE ' + blob.size + ' bytes');
+
+        if (blob.size < 5 * 1024 * 1024) {
+          download(blob, 'hero-3d.mp4');
+          setStatus('DONE ' + blob.size + ' bytes — downloaded');
+        } else {
+          setStatus('TOO BIG ' + blob.size + ' bytes — not downloaded');
+        }
+      }
+
+      apply(0);
+      setStatus('ready');
+      encode().catch((e) => setStatus('ERROR: ' + (e && e.message ? e.message : e)));
+    </script>
+  </body>
+</html>
